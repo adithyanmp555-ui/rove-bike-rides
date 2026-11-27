@@ -28,7 +28,7 @@ Google Maps Platform may require billing. Without a Maps key, the illustrated pr
 
 ## Realtime rooms and walkie-talkie
 
-Firebase rooms sync ride plans and rider presence across clients. The walkie-talkie uses browser WebRTC peer-to-peer audio with Firebase signaling. For best cross-network voice reliability, add TURN credentials to `turnServers`; STUN alone may fail on some carrier or restrictive networks. Location sharing asks for browser permission and stays active until the rider stops it or leaves the room.
+Firebase rooms sync ride plans and rider presence across clients. The walkie-talkie uses browser WebRTC peer-to-peer audio with Firebase signaling. Location sharing asks for browser permission and stays active until the rider stops it or leaves the room. Some mobile networks need a TURN relay; reliable relay voice requires short-lived TURN credentials from a backend service.
 
 ## Deploy on GitHub Pages
 
@@ -42,7 +42,8 @@ Add these repository secrets under **Settings → Secrets and variables → Acti
 - `FIREBASE_DATABASE_URL`
 - `FIREBASE_PROJECT_ID`
 - `FIREBASE_APP_ID`
-- Optional: `TURN_SERVERS_JSON` as a JSON array for TURN relay servers
 
 After the first push, open **Settings → Pages** and set the build source to **GitHub Actions** if GitHub has not enabled it automatically. Add the resulting `https://<owner>.github.io/<repository>/` URL to the Google Maps key's website referrers and Firebase Authentication's authorized domains. Then rerun the Pages workflow so the app loads the configured services.
+
+Do not put TURN usernames or passwords in these public-page secrets: the app's browser configuration is delivered to every visitor. Reliable relay voice needs short-lived TURN credentials from a backend service; without them, peer audio may fail on some mobile networks.
 
