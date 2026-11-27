@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Rove — ride together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Rove home"><span class="brand-mark"><svg viewBox="0 0 40 40"><circle cx="12" cy="27" r="7"/><circle cx="29" cy="27" r="7"/><path d="m12 27 6-12 6 12h-12l5-9h8l4 9"/></svg></span><span>rove<span class="brand-dot">.</span></span></a>
+      <div class="side-label">YOUR RIDES</div>
+      <button class="side-link active"><span class="side-icon">⌖</span> Ride room</button>
+      <button class="side-link" id="newRoomOpen"><span class="side-icon">＋</span> New ride room</button>
+      <button class="side-link" id="joinRoomOpen"><span class="side-icon">↗</span> Join a room</button>
+      <button class="side-link" id="savedRides"><span class="side-icon">♡</span> Saved rides</button>
+      <div class="side-divider"></div>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link" id="profileBtn"><span class="side-icon">◉</span> Profile</button>
+      <div class="sidebar-bottom">
+      <div class="local-badge"><span class="local-dot"></span><div><b id="storageMode">Local mode</b><small id="storageHint">Saved on this device</small></div></div>
+        <div class="profile-mini"><div class="avatar avatar-me">A</div><div><b>Alex Morgan</b><small>Weekend rider</small></div><button class="more-btn" aria-label="Profile menu">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="crumb">My rides <span>/</span> <b id="crumbRoom">Sunday coast loop</b></div><div class="top-actions"><span class="local-label" id="connectionLabel"><i></i> LOCAL & PRIVATE</span><button class="icon-button" id="shareBtn" title="Copy room link">↗</button><button class="avatar avatar-me top-avatar" aria-label="Alex Morgan">A</button></div></header>
+      <section class="workspace">
+        <div class="ride-column">
+          <div class="room-heading"><div><div class="eyebrow"><span class="live-pulse"></span> GROUP RIDE <span class="code-pill" id="roomCode">ROOM 4K8P</span></div><h1 id="roomTitle">Sunday coast loop</h1><p class="subtitle"><span id="rideDate">Sun, Oct 20</span><span class="dot-sep">·</span><span id="rideDistance">42 km</span><span class="dot-sep">·</span><span id="riderCount">4 riders</span></p></div><button class="edit-title" id="editTitle" title="Edit ride name">✎</button></div>
+          <div class="ride-tabs"><button class="tab active" data-tab="route">Route <span class="tab-count" id="routeCount">3</span></button><button class="tab" data-tab="stops">Stops <span class="tab-count" id="stopCount">2</span></button><button class="tab" data-tab="ideas">Ideas <span class="tab-count" id="ideaCount">2</span></button><button class="tab" data-tab="riders">Riders <span class="tab-count" id="riderTabCount">4</span></button></div>
+          <div class="tab-content" id="tabContent"></div>
+          <div class="note-box"><div class="note-icon">✦</div><div><b>Ride together, your way</b><p>Keep the route, stops, rest points, and ideas together in this browser. Open another tab to see room updates.</p></div></div>
+        </div>
+
+        <section class="map-column" aria-label="Ride map">
+          <div class="map-top"><div class="map-heading"><span class="map-pin-icon">⌖</span><div><b>Ride map</b><small id="mapSub">Big Sur, California</small></div></div><div class="map-search" id="mapSearch" aria-label="Search Google Maps places"></div><div class="map-controls"><button class="map-control" id="locateBtn" title="Share my live location">◎</button><button class="map-control" id="fitBtn" title="Fit route">⤢</button><button class="map-control" id="layersBtn" title="Map style">▱</button></div></div>
+          <div class="map-canvas" id="mapCanvas">
+            <div id="googleMap" aria-label="Google map of the ride area"></div>
+            <section class="navigation-guidance" id="navigationGuidance" hidden aria-live="polite">
+              <div class="nav-card-top"><span class="nav-live"><i></i> RIDE IN PROGRESS</span><button id="closeNavigation" class="nav-close" aria-label="End ride navigation">×</button></div>
+              <div class="nav-next-label">UP NEXT</div><div class="nav-instruction" id="navInstruction">Follow the planned route</div>
+              <div class="nav-distance" id="navDistance">Ride safely and stay with your group</div>
+              <div class="nav-progress"><span id="navProgressFill"></span></div>
+              <div class="nav-destination"><span>FINISH</span><b id="navDestination">Your ride destination</b><button id="openGoogleMaps" class="open-google-link">Open Google Maps ↗</button></div>
+            </section>
+            <div class="ride-control-wrap" id="rideControlWrap" hidden>
+              <div class="ride-control-popup" id="rideControlPopup" hidden>
+                <div class="popup-title"><span class="popup-live-dot"></span><div><b>Ride controls</b><small>Keep Rove open to talk</small></div><button id="closeRidePopup" aria-label="Close controls">×</button></div>
+                <div class="popup-walkie-row"><div><b>Walkie-talkie</b><small>Press and hold to talk</small></div><button class="walkie-button popup-walkie" id="walkieOverlay" disabled aria-label="Press and hold to talk"><span class="walkie-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/></svg></span><span><b>HOLD TO TALK</b><small>Connect a live room</small></span></button></div>
+                <button class="end-ride-button" id="endRide">End ride</button>
+              </div>
+              <button class="ride-control-bubble" id="rideControlBubble" aria-label="Open ride controls"><span>R</span><i></i></button>
+            </div>
+            <svg class="map-art" viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated map of the ride area">
+              <rect width="1100" height="800" fill="#e8eee5"/>
+              <path d="M700-40 C620 100 760 160 665 285 C600 365 730 470 620 600 C555 680 630 740 510 850 L1150 850 1150-40Z" fill="#b8d7dc"/>
+              <path d="M700-40 C620 100 760 160 665 285 C600 365 730 470 620 600 C555 680 630 740 510 850" fill="none" stroke="#f6faf5" stroke-width="8"/>
+              <path d="M-30 600 C180 520 220 550 350 430 C460 330 515 370 630 270 C750 170 860 220 1020 95" fill="none" stroke="#d2e2c7" stroke-width="45"/>
+              <path d="M-30 600 C180 520 220 550 350 430 C460 330 515 370 630 270 C750 170 860 220 1020 95" fill="none" stroke="#edf2e9" stroke-width="3"/>
+              <path d="M140 -30 C180 130 260 210 350 265 C465 335 450 490 540 555 C640 628 650 690 760 840" fill="none" stroke="#f5f1e5" stroke-width="25"/>
+              <path d="M140 -30 C180 130 260 210 350 265 C465 335 450 490 540 555 C640 628 650 690 760 840" fill="none" stroke="#fffdf7" stroke-width="3"/>
+              <path d="M80 180 C220 220 290 185 390 255 M190 700 C300 620 370 635 460 570 M780 410 C860 355 960 390 1060 320 M815 710 C900 620 965 645 1100 580 M400 40 C390 130 460 150 540 190" fill="none" stroke="#cbd8c6" stroke-width="4"/>
+              <path d="M55 365 C195 350 190 270 310 290 M805 150 C875 80 970 115 1060 70 M210 510 C270 485 300 465 345 420 M880 500 C960 470 1010 480 1080 450" fill="none" stroke="#d6cdb9" stroke-width="3" stroke-dasharray="9 7"/>
+              <g fill="#d7e4cf" opacity=".8"><circle cx="110" cy="85" r="45"/><circle cx="90" cy="125" r="30"/><circle cx="465" cy="715" r="54"/><circle cx="420" cy="745" r="31"/><circle cx="940" cy="565" r="45"/><circle cx="985" cy="585" r="25"/><circle cx="290" cy="110" r="33"/><circle cx="1030" cy="240" r="38"/></g>
+              <g class="map-labels"><text x="810" y="185">PACIFIC OCEAN</text><text x="208" y="390">BIG SUR</text><text x="730" y="550">POINT LOBOS</text><text x="352" y="620">CARMEL VALLEY</text><text x="905" y="300">MONTEREY BAY</text><text x="90" y="255">HIGHWAY 1</text><text x="405" y="120">SCENIC ROUTE</text></g>
+              <g class="map-street-labels"><text x="270" y="332" transform="rotate(-28 270 332)">PACIFIC COAST HIGHWAY</text><text x="545" y="663" transform="rotate(43 545 663)">POINT LOBOS ROAD</text></g>
+              <path id="routeLine" d="M210 500 C300 430 320 430 390 385 S500 340 555 300 S655 285 730 235" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="routeLineColor" d="M210 500 C300 430 320 430 390 385 S500 340 555 300 S655 285 730 235" fill="none" stroke="#ef795b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="map-markers" id="mapMarkers"></div>
+            <button class="map-add-hint" id="addOnMap"><span>＋</span> Add to route</button>
+            <div class="zoom-controls"><button id="zoomIn">＋</button><button id="zoomOut">−</button></div>
+            <div class="map-legend"><span><i class="legend-route"></i> Planned route</span><span><i class="legend-rider"></i> Riders</span></div><div class="route-warning">Bike routes can miss paths. Check road conditions before riding.</div>
+            <div class="map-attribution">Map illustration · Local mode</div>
+          </div>
+          <div class="map-footer"><div class="rider-avatars" id="riderAvatars"></div><span id="mapRiderText">4 riders in this room</span><div class="map-footer-actions"><button class="start-ride-button" id="startRide"><span>▶</span> Start ride</button><button class="share-location" id="shareLocation"><span>◎</span> Share my location</button><button class="walkie-button" id="walkieButton" title="Configure a realtime service to enable voice" disabled><span class="walkie-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/></svg></span><span><b>WALKIE TALKIE</b><small>Needs realtime setup</small></span></button></div></div>
+        </section>
+      </section>
+    </main>
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="addDialog"><form method="dialog" id="addForm"><button type="button" class="dialog-close" aria-label="Close">×</button><div class="dialog-eyebrow">ADD TO THE RIDE</div><h2 id="dialogHeading">Add a stop</h2><p class="dialog-copy">Saved in this browser and shared with other tabs open to this room.</p><label for="itemName">Name</label><input id="itemName" placeholder="e.g. Coffee at the lookout" required maxlength="60"><div id="kindWrap"><label for="itemKind" style="margin-top:15px">Stop type</label><select id="itemKind"><option value="stop">Stop</option><option value="rest">Rest point</option></select></div><label for="itemDetail" style="margin-top:15px">A little detail <span>(optional)</span></label><textarea id="itemDetail" placeholder="What should the group know?" rows="3" maxlength="180"></textarea><input type="hidden" id="itemType" value="stop"><div class="dialog-actions"><button type="button" class="cancel-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveItem" value="default">Add to ride <span>↗</span></button></div></form></dialog>
+  <dialog id="roomDialog"><form method="dialog" id="roomForm"><button type="button" class="dialog-close" aria-label="Close">×</button><div class="dialog-eyebrow">YOUR NEXT ADVENTURE</div><h2>Start a ride room</h2><p class="dialog-copy">Create a room and invite your riding crew with a code.</p><label for="newRoomName">Ride name</label><input id="newRoomName" value="Weekend ride" maxlength="50" required><label for="newRoomArea">Starting area</label><input id="newRoomArea" value="Monterey Bay" maxlength="50" required><div class="dialog-actions"><button type="button" class="cancel-btn" value="cancel">Cancel</button><button class="primary-btn" id="createRoom" value="default">Create room <span>↗</span></button></div></form></dialog>
+  <dialog id="joinDialog"><form method="dialog" id="joinForm"><button type="button" class="dialog-close" aria-label="Close">×</button><div class="dialog-eyebrow">RIDE WITH YOUR CREW</div><h2>Join a ride room</h2><p class="dialog-copy">Paste the invite code shared by your ride host.</p><label for="joinCode">Room code</label><input id="joinCode" placeholder="e.g. 4K8P" required maxlength="8"><div class="dialog-actions"><button type="button" class="cancel-btn" value="cancel">Cancel</button><button class="primary-btn" id="joinRoom" value="default">Join room <span>↗</span></button></div></form></dialog>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="firebase-realtime.js"></script>
+</body>
+</html>
+
+
+
+
