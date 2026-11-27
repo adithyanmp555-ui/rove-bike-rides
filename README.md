@@ -2,6 +2,8 @@
 
 Rove is a small, local-first browser prototype for planning a group bike ride. It includes a sample ride room, route stops, rest points, shared ideas, rider markers, and browser geolocation.
 
+The home dashboard has shortcuts to create a room, join with an invite code, and reopen locally saved rooms. New rooms start blank; the map opens around Kerala, India and can use your location after you allow browser location access.
+
 ## Run locally
 
 From this folder, start a local web server:
