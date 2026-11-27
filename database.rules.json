@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": "auth !== null && data.child('participants').child(auth.uid).exists()",
+        ".write": "auth !== null && !data.exists()",
+        "data": {
+          ".read": "auth !== null",
+          ".write": "auth !== null && root.child('rooms').child($roomId).child('participants').child(auth.uid).exists()",
+          ".validate": "newData.hasChildren(['code', 'title', 'route', 'stops', 'ideas', 'riders'])"
+        },
+        "participants": {
+          ".read": "auth !== null && root.child('rooms').child($roomId).child('participants').child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth !== null && auth.uid === $uid && root.child('rooms').child($roomId).child('data').exists()"
+          }
+        },
+        "calls": {
+          ".read": "auth !== null && root.child('rooms').child($roomId).child('participants').child(auth.uid).exists()",
+          ".write": "auth !== null && root.child('rooms').child($roomId).child('participants').child(auth.uid).exists()"
+        },
+        "votes": {
+          ".read": "auth !== null && root.child('rooms').child($roomId).child('participants').child(auth.uid).exists()",
+          ".write": "auth !== null && root.child('rooms').child($roomId).child('participants').child(auth.uid).exists()"
+        }
+      }
+    }
+  }
+}
+
