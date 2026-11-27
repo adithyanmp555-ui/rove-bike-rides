@@ -2,7 +2,7 @@
 
 Rove is a small, local-first browser prototype for planning a group bike ride. It includes a sample ride room, route stops, rest points, shared ideas, rider markers, and browser geolocation.
 
-The home dashboard has shortcuts to create a room, join with an invite code, and reopen locally saved rooms. New rooms start blank; the map opens around Kerala, India and can use your location after you allow browser location access.
+The home dashboard has shortcuts to create a room, join with an invite code, and reopen locally saved rooms. Room setup asks for a start, optional route stops, destination, and return point (return to start is on by default). The creator is the room leader and can promote riders to co-leader from the Riders tab. Leaders and co-leaders can edit the route. The map opens around Kerala, India and can use your location after you allow browser location access.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Then open [http://localhost:8000](http://localhost:8000). Ride rooms are stored 
 1. Edit the existing local `config.js`; if it is missing, copy `config.example.js` first.
 2. Add the Google key to `googleMapsApiKey`; copy the Firebase web app's `apiKey`, `authDomain`, `databaseURL`, `projectId`, and `appId` into the matching `firebase` fields in `config.js`.
 3. In Firebase, enable Anonymous Authentication and create a Realtime Database.
-4. Publish the rules in `database.rules.json` in the Realtime Database Rules tab.
+4. Publish the rules in `database.rules.json` in the Realtime Database Rules tab. Existing rooms created before leader roles were added should be recreated to initialize a leader UID.
 5. Enable Maps JavaScript API, Places API (New), Routes API, and Geocoding API in Google Cloud. The app asks for browser location to center the map and reverse-geocodes it to show a nearby city; this does not share your location with riders until you press **Share my location**.
 6. Restrict the Maps key to website referrers, starting with `http://localhost:8000/*`, and to only those four APIs. For Firebase Hosting, allow `https://<project-id>.web.app/*` too.
 7. Add `localhost` and your hosting domain to Firebase Authentication's authorized domains.
@@ -30,7 +30,7 @@ Google Maps Platform may require billing. Without a Maps key, the illustrated pr
 
 ## Realtime rooms and walkie-talkie
 
-Firebase rooms sync ride plans and rider presence across clients. The walkie-talkie uses browser WebRTC peer-to-peer audio with Firebase signaling. Location sharing asks for browser permission and stays active until the rider stops it or leaves the room. Some mobile networks need a TURN relay; reliable relay voice requires short-lived TURN credentials from a backend service.
+Firebase rooms sync ride plans and rider presence across clients. Each rider must tap **Share my location** and allow browser location access; their live position then appears on the shared Google map and rider list while they move. Location sharing stops when the rider turns it off or leaves the room. The walkie-talkie uses browser WebRTC peer-to-peer audio with Firebase signaling. Some mobile networks need a TURN relay; reliable relay voice requires short-lived TURN credentials from a backend service.
 
 ## Deploy on GitHub Pages
 
