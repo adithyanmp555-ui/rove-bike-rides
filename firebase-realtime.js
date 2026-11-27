@@ -9,7 +9,7 @@ const firebaseConfig = window.ROVE_CONFIG?.firebase;
 const configured = firebaseConfig && ['apiKey','authDomain','databaseURL','projectId','appId'].every(k => firebaseConfig[k]);
 if (configured) initialize().catch(error => reportError(error));
 
-let auth, db, uid, roomCode, stopRoomData, stopParticipants, stopVotes, micStream;
+let auth, db, uid, roomCode, stopRoomData, stopParticipants, stopVotes, stopRoles, micStream;
 const peers = new Map();
 const roomRef = (code, tail='') => ref(db, `rooms/${code}${tail ? `/${tail}` : ''}`);
 const pairPath = peerId => {
@@ -32,6 +32,7 @@ async function initialize() {
     publishRoom,
     updateLocation,
     updateProfile,
+    setCoLeader,
     voteIdea,
     startTalking,
     stopTalking,
@@ -59,8 +60,9 @@ function participantValue(profile, role='Rider') {
 async function createRoom(code, state, profile) {
   const initial = participantValue(profile, 'Host');
   await set(roomRef(code), {
-    data: state,
-    participants: { [uid]: initial }
+    data: { ...state, leaderUid: uid, coLeaders: {} },
+    participants: { [uid]: initial },
+    roles: {}
   });
   await onDisconnect(roomRef(code, `participants/${uid}`)).remove();
   roomCode = code;
@@ -81,13 +83,19 @@ function subscribeRoom(code, onState, onRiders, onVotes) {
   roomCode = code;
   stopRoomData?.();
   stopParticipants?.();
+  stopRoles?.();
+  let currentRoles = {};
   stopRoomData = onValue(roomRef(code, 'data'), snapshot => {
     if (snapshot.exists()) onState(snapshot.val());
   }, reportError);
   stopParticipants = onValue(roomRef(code, 'participants'), snapshot => {
     const riders = snapshot.val() || {};
-    onRiders(riders);
+    onRiders(riders, currentRoles);
     syncPeers(riders);
+  }, reportError);
+  stopRoles = onValue(roomRef(code, 'roles'), snapshot => {
+    currentRoles = snapshot.val() || {};
+    get(roomRef(code, 'participants')).then(snapshot => onRiders(snapshot.val() || {}, currentRoles)).catch(reportError);
   }, reportError);
   stopVotes?.();
   stopVotes = onValue(roomRef(code, 'votes'), snapshot => onVotes(snapshot.val() || {}), reportError);
@@ -125,6 +133,13 @@ async function updateProfile(profile) {
     initial: (profile.name || 'R').trim().charAt(0).toUpperCase(),
     color: profile.color || '#6f9075'
   });
+}
+
+async function setCoLeader(targetUid, enabled) {
+  if (!roomCode || !uid || !targetUid || targetUid === uid) throw new Error('Choose another rider in this room.');
+  const changes = {};
+  changes[`roles/${targetUid}`] = enabled ? 'Co-leader' : null;
+  await update(roomRef(roomCode), changes);
 }
 
 async function voteIdea(ideaId) {
@@ -230,6 +245,7 @@ async function leaveRoom() {
   micStream = undefined;
   stopRoomData?.();
   stopParticipants?.();
+  stopRoles?.();
   stopVotes?.();
   for (const [id, peer] of peers) {
     peer.stopSignal?.(); peer.stopCandidates?.(); peer.pc.close(); peer.audio?.remove();
