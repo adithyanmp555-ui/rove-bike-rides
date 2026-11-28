@@ -148,7 +148,8 @@ body.neon-dark dialog label { color: #d5e3db; }
 .visual-top { position: absolute; z-index: 2; left: 17px; right: 17px; top: 15px; display: flex; justify-content: space-between; align-items: center; }
 .visual-live { font-size: 8px; letter-spacing: 1.3px; color: #a5b9b0; font-weight: 700; }
 .visual-location { font-size: 8px; letter-spacing: 1.3px; color: #b9ff5a; font-weight: 700; }
-.home-map { display: none; position: absolute; inset: 0; z-index: 0; opacity: .84; filter: saturate(.66) hue-rotate(92deg) brightness(.72); }
+.home-map { display: none; position: absolute; inset: 0; z-index: 0; opacity: .96; }
+.home-map .leaflet-tile, .map-canvas.google-ready .leaflet-tile { filter: invert(90%) hue-rotate(180deg) brightness(.78) contrast(.86) saturate(.65); }
 .hero-visual.map-ready .home-map { display: block; }
 .hero-visual.map-ready .kerala-map-art { display: none; }
 .hero-visual .leaflet-control-attribution { bottom: 4px; right: 5px; font-size: 7px; opacity: .9; }
