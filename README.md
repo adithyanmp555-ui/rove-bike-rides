@@ -2,7 +2,7 @@
 
 Rove is a small, local-first browser prototype for planning a group bike ride. It includes a sample ride room, route stops, rest points, shared ideas, rider markers, and browser geolocation.
 
-The home dashboard has shortcuts to create a room, join with an invite code, and reopen locally saved rooms. Room setup asks for a start, optional route stops, destination, and return point (return to start is on by default). The creator is the room leader and can promote riders to co-leader from the Riders tab. Leaders and co-leaders can edit the route. The map opens around Kerala, India and can use your location after you allow browser location access.
+The home dashboard has shortcuts to create a room, join with an invite code, reopen saved rooms, and navigate the current ride. Room setup asks for a start, optional route stops, destination, and return point (return to start is on by default). The creator is the room leader and can promote riders to co-leader from the Riders tab. Leaders and co-leaders can edit the route. Ride maps open around Kerala, India. Google Maps is used when its key is configured; an interactive OpenStreetMap fallback keeps the ride map available if Google Maps credentials are missing or fail to load.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ Then open [http://localhost:8000](http://localhost:8000). Ride rooms are stored 
 
 To make invite links reachable by riders outside your computer, install Firebase CLI, sign in, then run `firebase deploy --project <project-id> --only hosting,database`. The app needs an HTTPS host for microphone and location permissions on other devices. `config.js` is ignored by Git, but Firebase Hosting serves it to browsers; it must contain only web client configuration, and the Google Maps key must be referrer and API restricted.
 
-Google Maps Platform may require billing. Without a Maps key, the illustrated preview remains available. Bike routing can miss cycle paths, so riders should check the route before leaving. See [Google Maps setup](https://developers.google.com/maps/documentation/javascript/get-api-key), [Firebase web setup](https://firebase.google.com/docs/web/setup), and [Realtime Database rules](https://firebase.google.com/docs/database/security).
+Google Maps Platform may require billing. Without a Maps key, route points can be placed by tapping the interactive fallback map; **Navigate** can open the ordered route in Google Maps on the device. Bike routing can miss cycle paths, so riders should check the route before leaving. See [Google Maps setup](https://developers.google.com/maps/documentation/javascript/get-api-key), [Firebase web setup](https://firebase.google.com/docs/web/setup), and [Realtime Database rules](https://firebase.google.com/docs/database/security).
 
 ## Realtime rooms and walkie-talkie
 
