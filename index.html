@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body class="neon-dark">
   <div class="app-shell">
@@ -38,16 +39,17 @@
             <div class="home-kicker"><i></i> YOUR RIDING SPACE <span>·</span> BUILT FOR THE CREW</div>
             <h1>Good rides<br><em>start together.</em></h1>
             <p>Plan your route, find your people, and make every stop part of the story.</p>
-            <div class="hero-actions"><button class="hero-primary" id="homeCreate"><span>＋</span> Create a room <i>↗</i></button><button class="hero-secondary" id="homeJoin"><span>↗</span> Join a room</button></div>
+            <div class="hero-actions"><button class="hero-primary" id="homeCreate"><span>＋</span> Create a room <i>↗</i></button><button class="hero-secondary" id="homeJoin"><span>↗</span> Join a room</button><button class="hero-secondary" id="homeNavigate"><span>⌖</span> Navigate a ride</button></div>
             <div class="hero-footnote"><span class="signal-bars"><i></i><i></i><i></i></span><span>Start local. Invite your crew when you're ready.</span></div>
           </div>
           <div class="hero-visual" aria-label="Kerala route preview">
             <div class="visual-top"><span class="visual-live"><i></i> RIDE MAP</span><span class="visual-location">KERALA <b>·</b> INDIA</span></div>
+            <div id="homeMap" class="home-map" aria-label="Interactive map centered on Kerala"></div>
             <svg class="kerala-map-art" viewBox="0 0 560 350" role="img" aria-label="Stylized map of Kerala">
               <defs><linearGradient id="seaGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#082c3a"/><stop offset="1" stop-color="#0b1921"/></linearGradient><filter id="routeGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
               <rect width="560" height="350" fill="url(#seaGlow)"/><path class="kerala-land" d="M0 0h164l-9 37 15 30-7 26 20 22-11 30 18 27-8 29 16 26-13 28 17 31-14 27 7 37H0z"/><path class="map-road road-one" d="M100 10c35 37 18 68 48 99s2 56 31 85-4 60 27 93 7 45 18 62"/><path class="map-road road-two" d="M66 34c30 12 68 7 102 27m-69 56c34 5 60 0 87-13m-73 83c31 4 55 0 84-14m-68 83c31 4 56-3 83-17"/><path class="route-glow" d="M91 42c42 27 24 62 54 84s10 49 41 70-2 48 28 77 7 35 15 53"/><path class="ride-route" d="M91 42c42 27 24 62 54 84s10 49 41 70-2 48 28 77 7 35 15 53"/><circle class="route-point" cx="91" cy="42" r="7"/><circle class="route-point finish-point" cx="229" cy="326" r="7"/><g class="map-place-labels"><text x="263" y="76">MUNNAR</text><text x="267" y="159">KOCHI</text><text x="267" y="243">ALLEPPEY</text><text x="352" y="117">WESTERN GHATS</text><text x="367" y="298">ARABIAN SEA</text></g><g class="map-grid"><path d="M285 0v350M385 0v350M485 0v350M0 80h560M0 180h560M0 280h560"/></g>
             </svg>
-            <div class="visual-bottom"><div><small>START EXPLORING</small><b>Kerala, India</b></div><span class="visual-compass">N</span></div>
+            <div class="visual-bottom"><div><small>START EXPLORING</small><b>Kerala, India</b></div><button id="homeMapOpen" class="home-map-open">Open ride map ↗</button><span class="visual-compass">N</span></div>
             <div class="visual-coordinates">10.8505° N <span>·</span> 76.2711° E</div>
           </div>
         </div>
@@ -101,7 +103,7 @@
             <button class="map-add-hint" id="addOnMap"><span>＋</span> Add to route</button>
             <div class="zoom-controls"><button id="zoomIn">＋</button><button id="zoomOut">−</button></div>
             <div class="map-legend"><span><i class="legend-route"></i> Planned route</span><span><i class="legend-rider"></i> Riders</span></div><div class="route-warning">Bike routes can miss paths. Check road conditions before riding.</div>
-            <div class="map-attribution">Map illustration · Local mode</div>
+            <div class="map-attribution" id="mapAttribution">Kerala preview · Google Maps loads when configured</div>
           </div>
           <div class="map-footer"><div class="rider-avatars" id="riderAvatars"></div><span id="mapRiderText">4 riders in this room</span><div class="map-footer-actions"><button class="start-ride-button" id="startRide"><span>▶</span> Start ride</button><button class="share-location" id="shareLocation"><span>◎</span> Share my location</button><button class="walkie-button" id="walkieButton" title="Configure a realtime service to enable voice" disabled><span class="walkie-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/></svg></span><span><b>WALKIE TALKIE</b><small>Needs realtime setup</small></span></button></div></div>
         </section>
@@ -114,6 +116,7 @@
   <dialog id="roomDialog"><form method="dialog" id="roomForm"><button type="button" class="dialog-close" aria-label="Close">×</button><div class="dialog-eyebrow">YOUR NEXT ADVENTURE · ROUTE SETUP</div><h2>Plan your ride</h2><p class="dialog-copy">Set the route your crew will follow. Add place names or addresses; Google Maps will use them for directions.</p><label for="newRoomName">Ride name</label><input id="newRoomName" placeholder="e.g. Saturday coast ride" maxlength="50" required><label for="routeStart">Starting location</label><input id="routeStart" placeholder="Search for a start point" maxlength="100" required><div class="route-stop-heading"><label>Stops along the way</label><button type="button" class="text-action" id="addRouteStop">＋ Add stop</button></div><div id="routeStopFields"><input class="route-stop-input" placeholder="Stop 1 · optional" maxlength="100"><input class="route-stop-input" placeholder="Stop 2 · optional" maxlength="100"></div><label for="routeDestination">Destination</label><input id="routeDestination" placeholder="Where the ride goes" maxlength="100" required><label for="routeReturn">Return location</label><div class="return-row"><input id="returnToStart" type="checkbox" checked><label for="returnToStart">Return to starting location</label></div><input id="routeReturn" placeholder="Return / finish point" maxlength="100" required><div class="dialog-actions"><button type="button" class="cancel-btn" value="cancel">Cancel</button><button class="primary-btn" id="createRoom" value="default">Create ride room <span>↗</span></button></div></form></dialog>
   <dialog id="joinDialog"><form method="dialog" id="joinForm"><button type="button" class="dialog-close" aria-label="Close">×</button><div class="dialog-eyebrow">RIDE WITH YOUR CREW</div><h2>Join a ride room</h2><p class="dialog-copy">Paste the invite code shared by your ride host.</p><label for="joinCode">Room code</label><input id="joinCode" placeholder="e.g. 4K8P" required maxlength="8"><div class="dialog-actions"><button type="button" class="cancel-btn" value="cancel">Cancel</button><button class="primary-btn" id="joinRoom" value="default">Join room <span>↗</span></button></div></form></dialog>
   <script src="config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
   <script type="module" src="firebase-realtime.js"></script>
 </body>
