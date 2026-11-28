@@ -148,6 +148,13 @@ body.neon-dark dialog label { color: #d5e3db; }
 .visual-top { position: absolute; z-index: 2; left: 17px; right: 17px; top: 15px; display: flex; justify-content: space-between; align-items: center; }
 .visual-live { font-size: 8px; letter-spacing: 1.3px; color: #a5b9b0; font-weight: 700; }
 .visual-location { font-size: 8px; letter-spacing: 1.3px; color: #b9ff5a; font-weight: 700; }
+.home-map { display: none; position: absolute; inset: 0; z-index: 0; opacity: .84; filter: saturate(.66) hue-rotate(92deg) brightness(.72); }
+.hero-visual.map-ready .home-map { display: block; }
+.hero-visual.map-ready .kerala-map-art { display: none; }
+.hero-visual .leaflet-control-attribution { bottom: 4px; right: 5px; font-size: 7px; opacity: .9; }
+.visual-top, .visual-bottom { z-index: 2; }
+.home-map-open { border: 1px solid #3d5d4f; border-radius: 7px; padding: 7px 9px; background: #0b171bd9; color: #d9f3ba; font: 600 9px var(--font); cursor: pointer; }
+.home-map-open:hover { border-color: #b9ff5a; }
 .route-stop-heading { display: flex; align-items: center; justify-content: space-between; margin: 15px 0 7px; }
 .route-stop-heading label { margin: 0; }
 #routeStopFields { display: grid; gap: 8px; }
@@ -261,4 +268,15 @@ body.neon-dark .mobile-menu { background: #b9ff5a; color: #08130f; box-shadow: 0
   .home-tip { padding: 13px; }
   .home-tip p { line-height: 1.5; }
 }
+
+.leaflet-container { background: #0b171b; font: 10px var(--font); }
+.leaflet-control-attribution { background: #071014d9 !important; color: #91a59a !important; }
+.leaflet-control-attribution a { color: #c8f58b !important; }
+.leaflet-control-zoom a { color: #c8f58b !important; background: #0d1a1e !important; border-color: #2a4043 !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #101e22; color: #e0ebe4; }
+.leaflet-marker-icon { filter: drop-shadow(0 2px 5px #0008); }
+.rove-map-pin { background: none; border: 0; }
+.rove-map-pin span, .rove-rider-pin span { display: grid; place-items: center; height: 28px; min-width: 28px; padding: 0 5px; border: 2px solid #efffc8; border-radius: 50%; background: #13251b; color: #e8ffb5; box-shadow: 0 2px 10px #0008; font: 700 9px var(--font); }
+.rove-rider-pin { background: none; border: 0; }
+.rove-rider-pin span { width: 34px; height: 34px; padding: 0; border-color: #fff; background: var(--rider-color); color: #071014; font-size: 11px; }
 
